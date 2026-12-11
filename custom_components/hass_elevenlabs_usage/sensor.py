@@ -5,7 +5,11 @@ from __future__ import annotations
 import logging
 from typing import Any
 
-from homeassistant.components.sensor import SensorEntity, SensorStateClass
+from homeassistant.components.sensor import (
+    SensorDeviceClass,
+    SensorEntity,
+    SensorStateClass,
+)
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.device_registry import DeviceEntryType, DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
@@ -25,8 +29,8 @@ async def async_setup_entry(
     """Set up ElevenLabs Usage sensors."""
     coordinator = entry.runtime_data
     async_add_entities(
-        ElevenLabsUsageSensor(coordinator, entry, key, name, unit, icon)
-        for key, name, unit, icon, _ in SENSOR_DEFINITIONS
+        ElevenLabsUsageSensor(coordinator, entry, key, name, unit, icon, device_class)
+        for key, name, unit, icon, device_class in SENSOR_DEFINITIONS
     )
 
 
@@ -43,6 +47,7 @@ class ElevenLabsUsageSensor(CoordinatorEntity[ElevenLabsUsageCoordinator], Senso
         name: str,
         unit: str | None,
         icon: str,
+        device_class: str | None = None,
     ) -> None:
         """Initialize the sensor."""
         super().__init__(coordinator)
@@ -52,7 +57,9 @@ class ElevenLabsUsageSensor(CoordinatorEntity[ElevenLabsUsageCoordinator], Senso
         self._attr_name = name
         self._attr_native_unit_of_measurement = unit
         self._attr_icon = icon
-        if unit is not None:
+        if device_class == "timestamp":
+            self._attr_device_class = SensorDeviceClass.TIMESTAMP
+        elif unit is not None:
             self._attr_state_class = SensorStateClass.MEASUREMENT
 
         self._attr_device_info = DeviceInfo(

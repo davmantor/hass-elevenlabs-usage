@@ -23,6 +23,9 @@ SENSOR_DEFINITIONS = [
     ("calls_today", "API Calls Today", "calls", "mdi:api", None),
     ("calls_week", "API Calls This Week", "calls", "mdi:calendar-week", None),
     ("characters_remaining", "Characters Remaining", "characters", "mdi:alpha-c-circle", None),
+    ("characters_used", "Characters Used", "characters", "mdi:counter", None),
     ("character_limit", "Character Limit", "characters", "mdi:alpha-c-circle-outline", None),
+    ("usage_percent", "Usage Percent", "%", "mdi:chart-donut", None),
+    ("next_reset", "Next Reset", None, "mdi:calendar-refresh", "timestamp"),
     ("api_error", "API Error", "errors", "mdi:alert-circle", None),
 ]
